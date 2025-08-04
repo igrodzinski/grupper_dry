@@ -9,7 +9,7 @@ from itertools import combinations
 
 # 1. Zamiana stringa z tabelami na zbiory
 df['Table_Set'] = df['Table_Name'].apply(lambda x: set(map(str.strip, x.split(','))))
-
+df = df[df['Column_Count'] > 6 ]
 # 2. Funkcja do liczenia pokrycia
 def table_overlap(set1, set2):
     if not set1 or not set2:
